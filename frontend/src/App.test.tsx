@@ -275,10 +275,11 @@ describe("App cart and order UX", () => {
     expect(
       await screen.findByText("장바구니가 비어 있습니다"),
     ).toBeInTheDocument();
-    expect(
-      screen
-        .getAllByRole("link", { name: "쇼핑 계속하기" })
-        .every((link) => link.getAttribute("href") === "/"),
-    ).toBe(true);
+    expect(screen.getAllByRole("link", { name: "쇼핑 계속하기" })).toHaveLength(
+      1,
+    );
+    for (const link of screen.getAllByRole("link", { name: "쇼핑 계속하기" })) {
+      expect(link).toHaveAttribute("href", "/");
+    }
   });
 });
